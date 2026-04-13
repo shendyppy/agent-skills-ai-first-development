@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-First Development — Mini Course for Frontend Engineers</title>
+  <meta name="description" content="Panduan lengkap AI-First Development: pelajari cara menggunakan AGENTS.md, Skills files, dan konfigurasi AI agent untuk meningkatkan produktivitas development frontend Anda." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <span class="nav-logo-icon">⚡</span>
+        <span>AI-First Dev</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#apa-itu" class="nav-link">Apa itu?</a></li>
+        <li><a href="#konfigurasi" class="nav-link">Konfigurasi</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#workflow" class="nav-link">Workflow</a></li>
+        <li><a href="#implementasi" class="nav-link">Implementasi</a></li>
+        <li><a href="#tips" class="nav-link">Tips & Tricks</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-glow hero-glow--1"></div>
+      <div class="hero-glow hero-glow--2"></div>
+      <div class="hero-particles" id="particles"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Mini Course — Frontend Engineers
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-title-line">AI-First</span>
+        <span class="hero-title-line hero-title-gradient">Development</span>
+      </h1>
+      <p class="hero-subtitle">
+        Pelajari cara membangun project yang <em>AI-ready</em> dari awal.
+        Dari <code>AGENTS.md</code> hingga <code>Skills files</code> — panduan lengkap untuk
+        menjadikan AI sebagai pair programmer terbaikmu.
+      </p>
+      <div class="hero-actions">
+        <a href="#apa-itu" class="btn btn-primary" id="btn-start-course">
+          <span>Mulai Belajar</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
+        </a>
+        <a href="#implementasi" class="btn btn-ghost" id="btn-quick-start">
+          <span>Quick Start Guide</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number" data-target="6">0</span>
+          <span class="stat-label">Modul</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" data-target="15">0</span>
+          <span class="stat-label">Menit Baca</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" data-target="10">0</span>
+          <span class="stat-label">Code Examples</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="assets/hero.png" alt="AI-First Development Illustration" loading="eager" />
+    </div>
+    <div class="scroll-indicator" id="scroll-indicator">
+      <span>Scroll ke bawah</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1: APA ITU ==================== -->
+  <section class="section" id="apa-itu">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-number">01</span>
+        <h2 class="section-title">Apa itu AI-First Development?</h2>
+        <p class="section-desc">Memahami paradigma baru dalam software development</p>
+      </div>
+
+      <div class="content-grid content-grid--2col">
+        <div class="content-card content-card--highlight reveal-up">
+          <div class="card-icon">🧠</div>
+          <h3>Mindset Shift</h3>
+          <p>
+            <strong>AI-First Development</strong> bukan sekadar "pakai ChatGPT buat coding."
+            Ini adalah paradigma di mana kita <em>mendesain project dari awal</em> agar bisa
+            di-navigate dan di-maintain oleh AI agent secara efektif.
+          </p>
+          <p>
+            Bayangkan AI sebagai <strong>junior developer baru</strong> di tim kamu — dia pintar,
+            tapi butuh konteks yang jelas: apa tech stack-nya, apa aturannya, apa yang boleh
+            dan tidak boleh dilakukan.
+          </p>
+        </div>
+
+        <div class="content-card reveal-up" style="--delay: 0.1s">
+          <div class="card-icon">📖</div>
+          <h3>Traditional vs AI-First</h3>
+          <div class="comparison-table">
+            <div class="comparison-row comparison-header">
+              <span>Aspek</span>
+              <span>Traditional</span>
+              <span>AI-First</span>
+            </div>
+            <div class="comparison-row">
+              <span>Dokumentasi</span>
+              <span>Untuk manusia</span>
+              <span>Untuk manusia <strong>& mesin</strong></span>
+            </div>
+            <div class="comparison-row">
+              <span>Coding Standards</span>
+              <span>Di Wiki / Confluence</span>
+              <span>Di <code>AGENTS.md</code> + Rules</span>
+            </div>
+            <div class="comparison-row">
+              <span>Onboarding</span>
+              <span>Baca docs, tanya senior</span>
+              <span>AI baca config, langsung produktif</span>
+            </div>
+            <div class="comparison-row">
+              <span>Consistency</span>
+              <span>Bergantung code review</span>
+              <span>AI enforce otomatis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout--info reveal-up">
+        <div class="callout-icon">💡</div>
+        <div>
+          <strong>Key Takeaway:</strong> Di era Agentic Development (2025–2026), developer yang produktif
+          bukan yang paling cepat nulis code — tapi yang paling bagus dalam memberikan <em>konteks</em>
+          kepada AI agent.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: KONFIGURASI ==================== -->
+  <section class="section section--dark" id="konfigurasi">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-number">02</span>
+        <h2 class="section-title">File Konfigurasi AI Agent</h2>
+        <p class="section-desc">Mengenal file-file yang menjadi "otak" AI dalam project-mu</p>
+      </div>
+
+      <div class="config-hero reveal-up">
+        <img src="assets/config-hierarchy.png" alt="Configuration File Hierarchy" class="config-hero-img" loading="lazy" />
+      </div>
+
+      <div class="content-grid content-grid--2col">
+        <!-- AGENTS.md -->
+        <div class="config-card reveal-up">
+          <div class="config-card-header">
+            <div class="config-card-icon config-card-icon--cyan">📋</div>
+            <div>
+              <h3 class="config-card-title">AGENTS.md</h3>
+              <span class="config-card-badge">Vendor-Agnostic</span>
+            </div>
+          </div>
+          <p>File utama yang berfungsi sebagai "README untuk AI." Berisi overview project, setup commands, constraints, dan workflow guidelines.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot code-dot--red"></span>
+              <span class="code-dot code-dot--yellow"></span>
+              <span class="code-dot code-dot--green"></span>
+              <span class="code-filename">AGENTS.md</span>
+              <button class="code-copy" data-copy="agents-md" aria-label="Copy code">📋</button>
+            </div>
+            <pre><code id="agents-md"><span class="token-comment"># Project Overview</span>
+<span class="token-heading">Aplikasi manajemen inventory berbasis React + TypeScript.</span>
+<span class="token-heading">Menggunakan Vite sebagai build tool dan Zustand untuk state management.</span>
+
+<span class="token-comment">## Tech Stack</span>
+<span class="token-keyword">- Frontend:</span> React 18, TypeScript 5.x
+<span class="token-keyword">- Styling:</span> Tailwind CSS 4.x
+<span class="token-keyword">- State:</span> Zustand
+<span class="token-keyword">- API:</span> Axios + React Query v5
+<span class="token-keyword">- Testing:</span> Vitest + React Testing Library
+
+<span class="token-comment">## Setup Commands</span>
+<span class="token-string">npm install</span>        <span class="token-comment"># Install dependencies</span>
+<span class="token-string">npm run dev</span>        <span class="token-comment"># Start dev server</span>
+<span class="token-string">npm run test</span>       <span class="token-comment"># Run unit tests</span>
+<span class="token-string">npm run lint</span>       <span class="token-comment"># Lint check</span>
+
+<span class="token-comment">## Project Structure</span>
+<span class="token-keyword">src/</span>
+  <span class="token-keyword">├── components/</span>    <span class="token-comment"># Reusable UI components</span>
+  <span class="token-keyword">├── pages/</span>         <span class="token-comment"># Route-level pages</span>
+  <span class="token-keyword">├── hooks/</span>         <span class="token-comment"># Custom React hooks</span>
+  <span class="token-keyword">├── services/</span>      <span class="token-comment"># API layer (Axios instances)</span>
+  <span class="token-keyword">├── stores/</span>        <span class="token-comment"># Zustand stores</span>
+  <span class="token-keyword">├── types/</span>         <span class="token-comment"># TypeScript type definitions</span>
+  <span class="token-keyword">└── utils/</span>         <span class="token-comment"># Helper functions</span>
+
+<span class="token-comment">## Coding Conventions</span>
+<span class="token-keyword">-</span> Gunakan <span class="token-string">functional components</span> dengan hooks
+<span class="token-keyword">-</span> Semua file component harus <span class="token-string">.tsx</span>
+<span class="token-keyword">-</span> Gunakan <span class="token-string">named exports</span>, bukan default exports
+<span class="token-keyword">-</span> State management: Zustand store per-fitur
+<span class="token-keyword">-</span> API calls hanya melalui <span class="token-string">services/</span> layer</code></pre>
+          </div>
+        </div>
+
+        <!-- .cursor/rules -->
+        <div class="config-card reveal-up" style="--delay: 0.1s">
+          <div class="config-card-header">
+            <div class="config-card-icon config-card-icon--purple">⚙️</div>
+            <div>
+              <h3 class="config-card-title">.cursor/rules/</h3>
+              <span class="config-card-badge config-card-badge--purple">Cursor IDE</span>
+            </div>
+          </div>
+          <p>Rules yang persistent dan always-on — enforce coding standards langsung di Cursor IDE. Gunakan file <code>.mdc</code> untuk aturan spesifik per domain.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot code-dot--red"></span>
+              <span class="code-dot code-dot--yellow"></span>
+              <span class="code-dot code-dot--green"></span>
+              <span class="code-filename">.cursor/rules/frontend.mdc</span>
+              <button class="code-copy" data-copy="cursor-rules" aria-label="Copy code">📋</button>
+            </div>
+            <pre><code id="cursor-rules"><span class="token-comment">---</span>
+<span class="token-keyword">description:</span> <span class="token-string">"Frontend React component rules"</span>
+<span class="token-keyword">globs:</span> <span class="token-string">["src/components/**/*.tsx"]</span>
+<span class="token-keyword">alwaysApply:</span> <span class="token-string">false</span>
+<span class="token-comment">---</span>
+
+<span class="token-comment"># React Component Standards</span>
+
+<span class="token-keyword">## Structure</span>
+<span class="token-keyword">-</span> Always use <span class="token-string">functional components</span>
+<span class="token-keyword">-</span> Define props with <span class="token-string">TypeScript interface</span>
+<span class="token-keyword">-</span> Use <span class="token-string">named export</span> (no default export)
+<span class="token-keyword">-</span> Component file pattern: <span class="token-string">PascalCase.tsx</span>
+
+<span class="token-comment"># Styling</span>
+<span class="token-keyword">-</span> Use Tailwind CSS utility classes
+<span class="token-keyword">-</span> For complex styles, create dedicated <span class="token-string">.module.css</span>
+<span class="token-keyword">-</span> Follow project color palette di <span class="token-string">tailwind.config.ts</span>
+
+<span class="token-comment"># Example (canonical reference)</span>
+<span class="token-keyword">-</span> Lihat <span class="token-string">src/components/Button/Button.tsx</span>
+  sebagai contoh pattern yang benar</code></pre>
+          </div>
+        </div>
+
+        <!-- CLAUDE.md -->
+        <div class="config-card reveal-up" style="--delay: 0.2s">
+          <div class="config-card-header">
+            <div class="config-card-icon config-card-icon--orange">🟠</div>
+            <div>
+              <h3 class="config-card-title">CLAUDE.md</h3>
+              <span class="config-card-badge config-card-badge--orange">Claude Code</span>
+            </div>
+          </div>
+          <p>Konfigurasi khusus untuk Claude (Anthropic). Ideal ketika tim menggunakan Claude Code sebagai primary AI agent. Mirip dengan AGENTS.md tapi dengan konteks yang dioptimalkan untuk Claude.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot code-dot--red"></span>
+              <span class="code-dot code-dot--yellow"></span>
+              <span class="code-dot code-dot--green"></span>
+              <span class="code-filename">CLAUDE.md</span>
+              <button class="code-copy" data-copy="claude-md" aria-label="Copy code">📋</button>
+            </div>
+            <pre><code id="claude-md"><span class="token-comment"># CLAUDE.md — Project Context for Claude</span>
+
+<span class="token-keyword">## Architecture</span>
+This is a monorepo with React frontend and
+Express backend. Key entry points:
+<span class="token-keyword">-</span> Frontend: <span class="token-string">packages/web/src/main.tsx</span>
+<span class="token-keyword">-</span> Backend : <span class="token-string">packages/api/src/index.ts</span>
+
+<span class="token-keyword">## Build & Test</span>
+<span class="token-string">pnpm install && pnpm dev</span>
+<span class="token-string">pnpm test -- --filter=web</span>
+
+<span class="token-keyword">## Boundaries</span>
+<span class="token-comment">### Always:</span>
+<span class="token-keyword">-</span> Run tests before suggesting changes done
+<span class="token-keyword">-</span> Use existing utils from <span class="token-string">src/utils/</span>
+
+<span class="token-comment">### Never:</span>
+<span class="token-keyword">-</span> Modify <span class="token-string">.env</span> or <span class="token-string">.env.local</span>
+<span class="token-keyword">-</span> Install new packages without asking
+<span class="token-keyword">-</span> Modify test files to make them pass</code></pre>
+          </div>
+        </div>
+
+        <!-- GEMINI.md -->
+        <div class="config-card reveal-up" style="--delay: 0.3s">
+          <div class="config-card-header">
+            <div class="config-card-icon config-card-icon--blue">🔵</div>
+            <div>
+              <h3 class="config-card-title">GEMINI.md</h3>
+              <span class="config-card-badge config-card-badge--blue">Gemini / Jules</span>
+            </div>
+          </div>
+          <p>Konfigurasi untuk Google Gemini dan tools ecosystem-nya. Sangat berguna untuk project yang menggunakan Firebase, GCP, atau tools Google lainnya.</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot code-dot--red"></span>
+              <span class="code-dot code-dot--yellow"></span>
+              <span class="code-dot code-dot--green"></span>
+              <span class="code-filename">GEMINI.md</span>
+              <button class="code-copy" data-copy="gemini-md" aria-label="Copy code">📋</button>
+            </div>
+            <pre><code id="gemini-md"><span class="token-comment"># GEMINI.md — Context for Gemini Agent</span>
+
+<span class="token-keyword">## Project</span>
+SPA menggunakan React + Firebase.
+Deploy target: Firebase Hosting + Cloud Run.
+
+<span class="token-keyword">## Key Integrations</span>
+<span class="token-keyword">-</span> Auth: <span class="token-string">Firebase Auth (Google SSO)</span>
+<span class="token-keyword">-</span> DB  : <span class="token-string">Firestore</span>
+<span class="token-keyword">-</span> API : <span class="token-string">Cloud Functions gen2</span>
+
+<span class="token-keyword">## Dev Commands</span>
+<span class="token-string">firebase emulators:start</span>
+<span class="token-string">npm run dev</span>
+
+<span class="token-keyword">## Conventions</span>
+<span class="token-keyword">-</span> Firestore queries di <span class="token-string">src/lib/firestore/</span>
+<span class="token-keyword">-</span> Cloud Functions di <span class="token-string">functions/src/</span>
+<span class="token-keyword">-</span> Semua types dari Firestore harus typed</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout--warning reveal-up">
+        <div class="callout-icon">⚠️</div>
+        <div>
+          <strong>Penting:</strong> Kamu tidak perlu punya semua file di atas! Pilih yang sesuai
+          dengan tools yang tim kamu gunakan. <code>AGENTS.md</code> adalah yang paling universal
+          karena dikenali oleh hampir semua AI coding tools.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: SKILLS ==================== -->
+  <section class="section" id="skills">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-number">03</span>
+        <h2 class="section-title">Skills & Specialized Knowledge</h2>
+        <p class="section-desc">Mengajarkan AI agent kemampuan spesifik project-mu</p>
+      </div>
+
+      <div class="content-grid content-grid--2col">
+        <div class="content-card content-card--highlight reveal-up">
+          <div class="card-icon">🎯</div>
+          <h3>Apa itu Skills?</h3>
+          <p>
+            <strong>Skills</strong> adalah instruksi <em>reusable</em> yang mengajarkan AI agent
+            cara mengerjakan task spesifik di project-mu. Berbeda dengan Rules (yang bersifat
+            "selalu aktif"), Skills di-load <em>on-demand</em> saat dibutuhkan.
+          </p>
+          <div class="skill-examples">
+            <div class="skill-tag">🧪 Testing Workflow</div>
+            <div class="skill-tag">📦 Component Generator</div>
+            <div class="skill-tag">🔄 API Integration</div>
+            <div class="skill-tag">🎨 Design System Usage</div>
+            <div class="skill-tag">📊 Data Migration</div>
+            <div class="skill-tag">🔐 Auth Implementation</div>
+          </div>
+        </div>
+
+        <div class="content-card reveal-up" style="--delay: 0.1s">
+          <div class="card-icon">⚡</div>
+          <h3>Rules vs Skills vs Commands</h3>
+          <div class="comparison-table">
+            <div class="comparison-row comparison-header">
+              <span>Jenis</span>
+              <span>Kapan Aktif</span>
+              <span>Contoh</span>
+            </div>
+            <div class="comparison-row">
+              <span><strong>Rules</strong></span>
+              <span>Selalu / auto-attach</span>
+              <span>"Pakai TypeScript strict"</span>
+            </div>
+            <div class="comparison-row">
+              <span><strong>Skills</strong></span>
+              <span>On-demand, saat dipanggil</span>
+              <span>"Cara bikin component baru"</span>
+            </div>
+            <div class="comparison-row">
+              <span><strong>Commands</strong></span>
+              <span>User trigger manual</span>
+              <span>"Run test & lint pipeline"</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skill File Example -->
+      <div class="skill-detail reveal-up">
+        <h3 class="skill-detail-title">📄 Contoh Skill File</h3>
+        <p class="skill-detail-desc">
+          Skill file biasanya disimpan di <code>.gemini/skills/</code> atau <code>.cursor/skills/</code>.
+          Berikut contoh skill untuk membuat component baru yang konsisten:
+        </p>
+        <div class="code-block code-block--large">
+          <div class="code-header">
+            <span class="code-dot code-dot--red"></span>
+            <span class="code-dot code-dot--yellow"></span>
+            <span class="code-dot code-dot--green"></span>
+            <span class="code-filename">.gemini/skills/create-component.md</span>
+            <button class="code-copy" data-copy="skill-example" aria-label="Copy code">📋</button>
+          </div>
+          <pre><code id="skill-example"><span class="token-comment"># Skill: Create New React Component</span>
+
+<span class="token-keyword">## Trigger</span>
+When asked to create a new React component.
+
+<span class="token-keyword">## Steps</span>
+
+<span class="token-keyword">1.</span> Create folder at <span class="token-string">`src/components/{ComponentName}/`</span>
+<span class="token-keyword">2.</span> Create the following files:
+
+<span class="token-comment">### {ComponentName}.tsx</span>
+<span class="token-string">```tsx
+import { type FC } from 'react';
+import styles from './{ComponentName}.module.css';
+
+interface {ComponentName}Props {
+  // Define props here
+}
+
+export const {ComponentName}: FC<{ComponentName}Props> = (props) => {
+  return (
+    &lt;div className={styles.root}&gt;
+      {/* Component content */}
+    &lt;/div&gt;
+  );
+};
+```</span>
+
+<span class="token-comment">### {ComponentName}.module.css</span>
+<span class="token-string">```css
+.root {
+  /* Base styles */
+}
+```</span>
+
+<span class="token-comment">### {ComponentName}.test.tsx</span>
+<span class="token-string">```tsx
+import { render, screen } from '@testing-library/react';
+import { {ComponentName} } from './{ComponentName}';
+
+describe('{ComponentName}', () => {
+  it('renders without crashing', () => {
+    render(&lt;{ComponentName} /&gt;);
+  });
+});
+```</span>
+
+<span class="token-comment">### index.ts (barrel export)</span>
+<span class="token-string">```ts
+export { {ComponentName} } from './{ComponentName}';
+export type { {ComponentName}Props } from './{ComponentName}';
+```</span>
+
+<span class="token-keyword">## Rules</span>
+<span class="token-keyword">-</span> Always use <span class="token-string">named exports</span>
+<span class="token-keyword">-</span> Always create a <span class="token-string">test file</span>
+<span class="token-keyword">-</span> Always create a <span class="token-string">barrel export (index.ts)</span>
+<span class="token-keyword">-</span> Follow existing patterns in <span class="token-string">src/components/Button/</span></code></pre>
+        </div>
+      </div>
+
+      <div class="callout callout--success reveal-up">
+        <div class="callout-icon">✅</div>
+        <div>
+          <strong>Pro Tip:</strong> Buat skill berdasarkan <em>kesalahan yang berulang</em>.
+          Kalau AI sering salah generate pattern tertentu, bikin skill file
+          yang menunjukkan cara yang benar. Ini jauh lebih efektif daripada revisi terus-menerus.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: WORKFLOW ==================== -->
+  <section class="section section--dark" id="workflow">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-number">04</span>
+        <h2 class="section-title">AI-First Development Workflow</h2>
+        <p class="section-desc">Framework kerja yang optimal saat berkolaborasi dengan AI</p>
+      </div>
+
+      <div class="workflow-hero reveal-up">
+        <img src="assets/workflow.png" alt="AI-First Workflow Cycle" class="workflow-hero-img" loading="lazy" />
+      </div>
+
+      <div class="workflow-steps">
+        <!-- Step 1 -->
+        <div class="workflow-step reveal-up">
+          <div class="workflow-step-number">1</div>
+          <div class="workflow-step-content">
+            <h3>📝 Plan First — Jangan Langsung Ngoding</h3>
+            <p>
+              Sebelum mulai coding, minta AI untuk membuat <strong>implementation plan</strong> terlebih dahulu.
+              Jelaskan apa yang mau dibangun, constraints-nya, dan expected behavior-nya.
+            </p>
+            <div class="code-block code-block--compact">
+              <div class="code-header">
+                <span class="code-filename">💬 Prompt Example</span>
+              </div>
+              <pre><code><span class="token-string">"Saya mau buat fitur filter products di halaman catalog.
+Butuh: search by name, filter by category, sort by price.
+Gunakan React Query untuk fetch, Zustand untuk local state.
+Tolong buatkan implementation plan dulu sebelum coding."</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="workflow-step reveal-up" style="--delay: 0.1s">
+          <div class="workflow-step-number">2</div>
+          <div class="workflow-step-content">
+            <h3>🏗️ Build dengan Context yang Tepat</h3>
+            <p>
+              Saat coding, pastikan AI punya akses ke file-file yang relevan. Attach file reference
+              dan jelaskan <em>mengapa</em> kamu mau perubahan tertentu, bukan hanya <em>apa</em>.
+            </p>
+            <div class="tip-cards">
+              <div class="tip-card">
+                <span class="tip-icon">✅</span>
+                <div>
+                  <strong>Good:</strong> "Tambahkan filter category di ProductList. Lihat pattern yang
+                  sudah ada di UserList.tsx sebagai reference."
+                </div>
+              </div>
+              <div class="tip-card tip-card--bad">
+                <span class="tip-icon">❌</span>
+                <div>
+                  <strong>Bad:</strong> "Bikin filter." (Terlalu ambigu, AI akan menebak-nebak)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="workflow-step reveal-up" style="--delay: 0.2s">
+          <div class="workflow-step-number">3</div>
+          <div class="workflow-step-content">
+            <h3>🔍 Review & Verify — Trust but Verify</h3>
+            <p>
+              AI code itu "mostly correct" — <strong>selalu review</strong> hasilnya. Run tests,
+              cek edge cases, dan pastikan code sesuai dengan project standards.
+            </p>
+            <div class="verify-checklist">
+              <label class="verify-item">
+                <input type="checkbox" id="verify-1" />
+                <span>Tipe data sudah benar (no <code>any</code>)</span>
+              </label>
+              <label class="verify-item">
+                <input type="checkbox" id="verify-2" />
+                <span>Menggunakan existing utils/hooks yang sudah ada</span>
+              </label>
+              <label class="verify-item">
+                <input type="checkbox" id="verify-3" />
+                <span>Tidak ada magic numbers / hardcoded values</span>
+              </label>
+              <label class="verify-item">
+                <input type="checkbox" id="verify-4" />
+                <span>Error handling sudah di-implement</span>
+              </label>
+              <label class="verify-item">
+                <input type="checkbox" id="verify-5" />
+                <span>Tests pass dan coverage adequate</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="workflow-step reveal-up" style="--delay: 0.3s">
+          <div class="workflow-step-number">4</div>
+          <div class="workflow-step-content">
+            <h3>🔄 Iterate — Fail-Fast Loop</h3>
+            <p>
+              Kalau AI salah, <strong>jangan frustasi</strong> — update rules/skills kamu! Setiap kesalahan
+              adalah kesempatan untuk memperkaya konteks yang AI miliki.
+            </p>
+            <div class="iterate-flow">
+              <div class="iterate-step">AI salah ❌</div>
+              <div class="iterate-arrow">→</div>
+              <div class="iterate-step">Identifikasi pola</div>
+              <div class="iterate-arrow">→</div>
+              <div class="iterate-step">Update rules 📝</div>
+              <div class="iterate-arrow">→</div>
+              <div class="iterate-step">AI belajar ✅</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: IMPLEMENTASI ==================== -->
+  <section class="section" id="implementasi">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-number">05</span>
+        <h2 class="section-title">Quick Start: Setup dari Nol</h2>
+        <p class="section-desc">Step-by-step guide untuk init project AI-First</p>
+      </div>
+
+      <!-- Step-by-step -->
+      <div class="impl-steps">
+        <!-- Step 1: Init Project -->
+        <div class="impl-step reveal-up">
+          <div class="impl-step-header">
+            <span class="impl-step-num">Step 1</span>
+            <h3>Inisiasi Project & Struktur Folder</h3>
+          </div>
+          <p>Mulai dengan membuat project dan menyiapkan folder untuk konfigurasi AI:</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot code-dot--red"></span>
+              <span class="code-dot code-dot--yellow"></span>
+              <span class="code-dot code-dot--green"></span>
+              <span class="code-filename">Terminal</span>
+            </div>
+            <pre><code><span class="token-comment"># 1. Buat project React + TypeScript dengan Vite</span>
+<span class="token-string">npx -y create-vite@latest my-app -- --template react-ts</span>
+<span class="token-keyword">cd</span> my-app
+
+<span class="token-comment"># 2. Buat folder konfigurasi AI</span>
+<span class="token-string">mkdir -p .cursor/rules</span>
+<span class="token-string">mkdir -p .gemini/skills</span>
+<span class="token-string">mkdir -p docs</span>
+
+<span class="token-comment"># 3. Buat file konfigurasi utama</span>
+<span class="token-string">touch AGENTS.md</span>
+<span class="token-string">touch .cursor/rules/frontend.mdc</span>
+<span class="token-string">touch .cursor/rules/testing.mdc</span>
+<span class="token-string">touch .gemini/skills/create-component.md</span></code></pre>
+          </div>
+        </div>
+
+        <!-- Step 2: AGENTS.md -->
+        <div class="impl-step reveal-up" style="--delay: 0.1s">
+          <div class="impl-step-header">
+            <span class="impl-step-num">Step 2</span>
+            <h3>Tulis AGENTS.md — "Brain" AI-mu</h3>
+          </div>
+          <p>Ini adalah file paling penting. Berisi konteks lengkap tentang project-mu:</p>
+          <div class="code-block code-block--large">
+            <div class="code-header">
+              <span class="code-dot code-dot--red"></span>
+              <span class="code-dot code-dot--yellow"></span>
+              <span class="code-dot code-dot--green"></span>
+              <span class="code-filename">AGENTS.md</span>
+              <button class="code-copy" data-copy="agents-full" aria-label="Copy code">📋</button>
+            </div>
+            <pre><code id="agents-full"><span class="token-comment"># My App — Project Context</span>
+
+<span class="token-heading">E-Commerce dashboard untuk manajemen produk dan order.</span>
+<span class="token-heading">Target users: internal admin team.</span>
+
+<span class="token-comment">## Tech Stack</span>
+<span class="token-keyword">- Runtime:</span> Node.js 20.x
+<span class="token-keyword">- Framework:</span> React 18 + TypeScript 5.x
+<span class="token-keyword">- Build:</span> Vite 6.x
+<span class="token-keyword">- Styling:</span> Tailwind CSS 4.x
+<span class="token-keyword">- State:</span> Zustand (store per-feature)
+<span class="token-keyword">- Data Fetching:</span> TanStack Query v5
+<span class="token-keyword">- Forms:</span> React Hook Form + Zod
+<span class="token-keyword">- Routing:</span> React Router v7
+<span class="token-keyword">- Testing:</span> Vitest + React Testing Library
+
+<span class="token-comment">## Setup</span>
+<span class="token-string">npm install</span>          <span class="token-comment"># install</span>
+<span class="token-string">npm run dev</span>          <span class="token-comment"># dev server at :5173</span>
+<span class="token-string">npm run test</span>         <span class="token-comment"># unit tests</span>
+<span class="token-string">npm run test:e2e</span>     <span class="token-comment"># Playwright e2e</span>
+<span class="token-string">npm run lint</span>         <span class="token-comment"># ESLint check</span>
+<span class="token-string">npm run type-check</span>   <span class="token-comment"># tsc --noEmit</span>
+
+<span class="token-comment">## Project Structure</span>
+<span class="token-keyword">src/</span>
+  <span class="token-keyword">├── app/</span>              <span class="token-comment"># App shell, providers, router</span>
+  <span class="token-keyword">├── components/</span>       <span class="token-comment"># Shared UI components</span>
+  <span class="token-keyword">│   ├── ui/</span>           <span class="token-comment"># Primitive components (Button, Input)</span>
+  <span class="token-keyword">│   └── layout/</span>       <span class="token-comment"># Layout components (Sidebar, Header)</span>
+  <span class="token-keyword">├── features/</span>         <span class="token-comment"># Feature modules (self-contained)</span>
+  <span class="token-keyword">│   ├── products/</span>     <span class="token-comment"># Product CRUD</span>
+  <span class="token-keyword">│   ├── orders/</span>       <span class="token-comment"># Order management</span>
+  <span class="token-keyword">│   └── analytics/</span>    <span class="token-comment"># Dashboard analytics</span>
+  <span class="token-keyword">├── hooks/</span>            <span class="token-comment"># Shared custom hooks</span>
+  <span class="token-keyword">├── lib/</span>              <span class="token-comment"># External service wrappers</span>
+  <span class="token-keyword">├── services/</span>         <span class="token-comment"># API layer (typed Axios)</span>
+  <span class="token-keyword">├── stores/</span>           <span class="token-comment"># Zustand stores</span>
+  <span class="token-keyword">├── types/</span>            <span class="token-comment"># Shared TypeScript types</span>
+  <span class="token-keyword">└── utils/</span>            <span class="token-comment"># Pure utility functions</span>
+
+<span class="token-comment">## Coding Rules</span>
+
+<span class="token-comment">### Always:</span>
+<span class="token-keyword">-</span> Use strict TypeScript (no <span class="token-string">`any`</span>)
+<span class="token-keyword">-</span> Use named exports
+<span class="token-keyword">-</span> Write unit tests for business logic
+<span class="token-keyword">-</span> Handle loading & error states
+<span class="token-keyword">-</span> Use existing utilities from <span class="token-string">`src/utils/`</span>
+
+<span class="token-comment">### Ask First:</span>
+<span class="token-keyword">-</span> Before installing new npm packages
+<span class="token-keyword">-</span> Before modifying API service layer
+<span class="token-keyword">-</span> Before changing database schema types
+
+<span class="token-comment">### Never:</span>
+<span class="token-keyword">-</span> Modify <span class="token-string">.env</span> or <span class="token-string">.env.local</span> files
+<span class="token-keyword">-</span> Commit API keys or secrets
+<span class="token-keyword">-</span> Modify existing test files to make them pass
+<span class="token-keyword">-</span> Use <span class="token-string">`console.log`</span> in production code
+<span class="token-keyword">-</span> Skip error handling</code></pre>
+          </div>
+        </div>
+
+        <!-- Step 3: Rules -->
+        <div class="impl-step reveal-up" style="--delay: 0.2s">
+          <div class="impl-step-header">
+            <span class="impl-step-num">Step 3</span>
+            <h3>Setup Cursor Rules (untuk Cursor users)</h3>
+          </div>
+          <p>Buat rules yang enforce standards secara otomatis:</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot code-dot--red"></span>
+              <span class="code-dot code-dot--yellow"></span>
+              <span class="code-dot code-dot--green"></span>
+              <span class="code-filename">.cursor/rules/testing.mdc</span>
+            </div>
+            <pre><code><span class="token-comment">---</span>
+<span class="token-keyword">description:</span> <span class="token-string">"Testing standards and patterns"</span>
+<span class="token-keyword">globs:</span> <span class="token-string">["src/**/*.test.tsx", "src/**/*.test.ts"]</span>
+<span class="token-comment">---</span>
+
+<span class="token-comment"># Testing Standards</span>
+
+<span class="token-keyword">## Framework</span>
+<span class="token-keyword">-</span> Use <span class="token-string">Vitest</span> as test runner
+<span class="token-keyword">-</span> Use <span class="token-string">React Testing Library</span> for component tests
+<span class="token-keyword">-</span> Use <span class="token-string">MSW (Mock Service Worker)</span> for API mocking
+
+<span class="token-keyword">## Patterns</span>
+<span class="token-keyword">-</span> Test behavior, NOT implementation details
+<span class="token-keyword">-</span> Use <span class="token-string">`screen.getByRole()`</span> over <span class="token-string">`getByTestId()`</span>
+<span class="token-keyword">-</span> Always test: renders, interactions, error states
+<span class="token-keyword">-</span> Use <span class="token-string">`describe`</span> blocks for grouping related tests
+<span class="token-keyword">-</span> One assertion per <span class="token-string">`it`</span> block when possible
+
+<span class="token-keyword">## Reference</span>
+<span class="token-keyword">-</span> See <span class="token-string">src/components/Button/Button.test.tsx</span>
+  for the canonical testing pattern</code></pre>
+          </div>
+        </div>
+
+        <!-- Step 4: Skills -->
+        <div class="impl-step reveal-up" style="--delay: 0.3s">
+          <div class="impl-step-header">
+            <span class="impl-step-num">Step 4</span>
+            <h3>Buat Skill Files untuk Tasks yang Berulang</h3>
+          </div>
+          <p>Identifikasi tasks yang sering kamu lakukan dan buatkan skill file-nya:</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot code-dot--red"></span>
+              <span class="code-dot code-dot--yellow"></span>
+              <span class="code-dot code-dot--green"></span>
+              <span class="code-filename">.gemini/skills/api-integration.md</span>
+            </div>
+            <pre><code><span class="token-comment"># Skill: Integrate New API Endpoint</span>
+
+<span class="token-keyword">## When to use</span>
+When adding a new API endpoint integration.
+
+<span class="token-keyword">## Steps</span>
+<span class="token-keyword">1.</span> Define types in <span class="token-string">`src/types/{feature}.types.ts`</span>
+<span class="token-keyword">2.</span> Create service in <span class="token-string">`src/services/{feature}.service.ts`</span>
+   <span class="token-keyword">-</span> Use shared Axios instance from <span class="token-string">`src/lib/axios.ts`</span>
+   <span class="token-keyword">-</span> Type request params and response data
+<span class="token-keyword">3.</span> Create React Query hook in <span class="token-string">`src/hooks/use{Feature}.ts`</span>
+   <span class="token-keyword">-</span> Use <span class="token-string">`useQuery`</span> for GET requests
+   <span class="token-keyword">-</span> Use <span class="token-string">`useMutation`</span> for POST/PUT/DELETE
+   <span class="token-keyword">-</span> Include proper error handling
+<span class="token-keyword">4.</span> Add to barrel export in <span class="token-string">`src/services/index.ts`</span>
+
+<span class="token-keyword">## Canonical Example</span>
+See <span class="token-string">`src/services/products.service.ts`</span>
+and <span class="token-string">`src/hooks/useProducts.ts`</span></code></pre>
+          </div>
+        </div>
+
+        <!-- Step 5: Verify -->
+        <div class="impl-step reveal-up" style="--delay: 0.4s">
+          <div class="impl-step-header">
+            <span class="impl-step-num">Step 5</span>
+            <h3>Commit & Share ke Tim</h3>
+          </div>
+          <p>Commit semua config files ke Git agar seluruh tim mendapat benefit yang sama:</p>
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-dot code-dot--red"></span>
+              <span class="code-dot code-dot--yellow"></span>
+              <span class="code-dot code-dot--green"></span>
+              <span class="code-filename">Terminal</span>
+            </div>
+            <pre><code><span class="token-comment"># Pastikan file terlacak di Git</span>
+<span class="token-string">git add AGENTS.md</span>
+<span class="token-string">git add .cursor/rules/</span>
+<span class="token-string">git add .gemini/skills/</span>
+<span class="token-string">git add docs/</span>
+
+<span class="token-string">git commit -m "chore: setup AI-first development configuration"</span>
+
+<span class="token-comment"># 🎉 Sekarang semua anggota tim yang pakai Cursor/Gemini</span>
+<span class="token-comment"># akan otomatis mendapat guidance yang sama!</span></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- File Structure Preview -->
+      <div class="structure-preview reveal-up">
+        <h3 class="structure-title">📁 Final Project Structure</h3>
+        <div class="file-tree">
+          <div class="file-tree-item file-tree-root">
+            <span class="file-icon">📂</span> my-app/
+          </div>
+          <div class="file-tree-item file-tree-l1 file-tree-folder file-tree--highlight">
+            <span class="file-icon">📂</span> .cursor/
+          </div>
+          <div class="file-tree-item file-tree-l2 file-tree-folder">
+            <span class="file-icon">📂</span> rules/
+          </div>
+          <div class="file-tree-item file-tree-l3 file-tree--highlight">
+            <span class="file-icon">📄</span> frontend.mdc
+          </div>
+          <div class="file-tree-item file-tree-l3 file-tree--highlight">
+            <span class="file-icon">📄</span> testing.mdc
+          </div>
+          <div class="file-tree-item file-tree-l1 file-tree-folder file-tree--highlight">
+            <span class="file-icon">📂</span> .gemini/
+          </div>
+          <div class="file-tree-item file-tree-l2 file-tree-folder">
+            <span class="file-icon">📂</span> skills/
+          </div>
+          <div class="file-tree-item file-tree-l3 file-tree--highlight">
+            <span class="file-icon">📄</span> create-component.md
+          </div>
+          <div class="file-tree-item file-tree-l3 file-tree--highlight">
+            <span class="file-icon">📄</span> api-integration.md
+          </div>
+          <div class="file-tree-item file-tree-l1 file-tree-folder">
+            <span class="file-icon">📂</span> docs/
+          </div>
+          <div class="file-tree-item file-tree-l2">
+            <span class="file-icon">📄</span> architecture.md
+          </div>
+          <div class="file-tree-item file-tree-l1 file-tree-folder">
+            <span class="file-icon">📂</span> src/
+          </div>
+          <div class="file-tree-item file-tree-l2 file-tree-folder">
+            <span class="file-icon">📂</span> components/
+          </div>
+          <div class="file-tree-item file-tree-l2 file-tree-folder">
+            <span class="file-icon">📂</span> features/
+          </div>
+          <div class="file-tree-item file-tree-l2 file-tree-folder">
+            <span class="file-icon">📂</span> hooks/
+          </div>
+          <div class="file-tree-item file-tree-l2 file-tree-folder">
+            <span class="file-icon">📂</span> services/
+          </div>
+          <div class="file-tree-item file-tree-l2 file-tree-folder">
+            <span class="file-icon">📂</span> stores/
+          </div>
+          <div class="file-tree-item file-tree-l2 file-tree-folder">
+            <span class="file-icon">📂</span> types/
+          </div>
+          <div class="file-tree-item file-tree-l2 file-tree-folder">
+            <span class="file-icon">📂</span> utils/
+          </div>
+          <div class="file-tree-item file-tree-l1 file-tree--highlight file-tree--important">
+            <span class="file-icon">⭐</span> AGENTS.md
+          </div>
+          <div class="file-tree-item file-tree-l1">
+            <span class="file-icon">📄</span> package.json
+          </div>
+          <div class="file-tree-item file-tree-l1">
+            <span class="file-icon">📄</span> tsconfig.json
+          </div>
+          <div class="file-tree-item file-tree-l1">
+            <span class="file-icon">📄</span> README.md
+          </div>
+        </div>
+        <p class="structure-note">
+          <span class="file-tree--highlight-badge"></span> = File konfigurasi AI-First (yang kamu tambahkan)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: TIPS ==================== -->
+  <section class="section section--dark" id="tips">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-number">06</span>
+        <h2 class="section-title">Tips & Best Practices</h2>
+        <p class="section-desc">Rekomendasi dari pengalaman nyata di production</p>
+      </div>
+
+      <div class="tips-grid">
+        <!-- Tip 1 -->
+        <div class="tip-card-large reveal-up">
+          <div class="tip-number">01</div>
+          <h3>Start Small, Scale Later</h3>
+          <p>
+            Jangan langsung bikin AGENTS.md yang 500 baris. Mulai dengan hal-hal essential:
+            tech stack, setup commands, dan 3–5 aturan paling penting.
+            <br/><br/>
+            <strong>Tambahkan rules baru hanya saat kamu menemukan kesalahan berulang dari AI.</strong>
+          </p>
+        </div>
+
+        <!-- Tip 2 -->
+        <div class="tip-card-large reveal-up" style="--delay: 0.1s">
+          <div class="tip-number">02</div>
+          <h3>Reference, Don't Repeat</h3>
+          <p>
+            Daripada menulis style guide lengkap di AGENTS.md, cukup arahkan ke file contoh
+            yang sudah ada di codebase:
+          </p>
+          <div class="code-inline">
+            "Untuk pattern component, lihat <code>src/components/Button/Button.tsx</code>"
+          </div>
+        </div>
+
+        <!-- Tip 3 -->
+        <div class="tip-card-large reveal-up" style="--delay: 0.2s">
+          <div class="tip-number">03</div>
+          <h3>Boundaries Model (Always / Ask / Never)</h3>
+          <p>
+            Implementasi model 3-tier untuk menjaga safety:
+          </p>
+          <div class="boundaries-visual">
+            <div class="boundary boundary--always">
+              <strong>✅ Always</strong>
+              <span>Run tests, use TypeScript strict, handle errors</span>
+            </div>
+            <div class="boundary boundary--ask">
+              <strong>🤔 Ask First</strong>
+              <span>Install packages, modify schemas, change configs</span>
+            </div>
+            <div class="boundary boundary--never">
+              <strong>🚫 Never</strong>
+              <span>Commit secrets, modify .env, change tests to pass</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tip 4 -->
+        <div class="tip-card-large reveal-up" style="--delay: 0.3s">
+          <div class="tip-number">04</div>
+          <h3>Nested Files untuk Monorepo</h3>
+          <p>
+            Kalau project-mu monorepo, gunakan AGENTS.md bertingkat.
+            AI akan membaca dari yang terdekat (most specific) ke root:
+          </p>
+          <div class="nested-visual">
+            <div class="nested-item nested-item--root">
+              <code>📄 /AGENTS.md</code> → Global rules
+            </div>
+            <div class="nested-item nested-item--child">
+              <code>📄 /frontend/AGENTS.md</code> → FE-specific rules
+            </div>
+            <div class="nested-item nested-item--grandchild">
+              <code>📄 /frontend/src/components/AGENTS.md</code> → Component rules
+            </div>
+          </div>
+        </div>
+
+        <!-- Tip 5 -->
+        <div class="tip-card-large reveal-up" style="--delay: 0.4s">
+          <div class="tip-number">05</div>
+          <h3>Fresh Context per Task</h3>
+          <p>
+            Gunakan <strong>chat session baru</strong> untuk setiap task yang berbeda.
+            Context window yang terlalu panjang menyebabkan "context rot" — AI jadi
+            bingung antara instruksi lama dan baru.
+          </p>
+        </div>
+
+        <!-- Tip 6 -->
+        <div class="tip-card-large reveal-up" style="--delay: 0.5s">
+          <div class="tip-number">06</div>
+          <h3>Version Control Rules-mu</h3>
+          <p>
+            Treat config files seperti code: review via PR, versioning, dan update secara berkala
+            (quarterly review). Config yang stale bisa lebih berbahaya dari tidak ada config sama sekali.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHEAT SHEET ==================== -->
+  <section class="section" id="cheatsheet">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-number">🎓</span>
+        <h2 class="section-title">Cheat Sheet</h2>
+        <p class="section-desc">Quick reference yang bisa kamu bookmark</p>
+      </div>
+
+      <div class="cheatsheet-grid">
+        <div class="cheatsheet-card reveal-up">
+          <h3>📋 AGENTS.md Template</h3>
+          <div class="cheatsheet-list">
+            <div class="cheatsheet-item">1. Project Overview (2–3 kalimat)</div>
+            <div class="cheatsheet-item">2. Tech Stack (framework, lib, versions)</div>
+            <div class="cheatsheet-item">3. Setup Commands (install, dev, test, lint)</div>
+            <div class="cheatsheet-item">4. Project Structure (folder map)</div>
+            <div class="cheatsheet-item">5. Coding Rules (naming, patterns)</div>
+            <div class="cheatsheet-item">6. Boundaries (Always/Ask/Never)</div>
+          </div>
+        </div>
+
+        <div class="cheatsheet-card reveal-up" style="--delay: 0.1s">
+          <h3>⚙️ Rules File Checklist</h3>
+          <div class="cheatsheet-list">
+            <div class="cheatsheet-item">☐ Buat folder <code>.cursor/rules/</code></div>
+            <div class="cheatsheet-item">☐ Segregasi by domain (.mdc per area)</div>
+            <div class="cheatsheet-item">☐ Set glob patterns dengan benar</div>
+            <div class="cheatsheet-item">☐ Keep individual files &lt; 200 lines</div>
+            <div class="cheatsheet-item">☐ Reference canonical examples</div>
+            <div class="cheatsheet-item">☐ Commit ke Git</div>
+          </div>
+        </div>
+
+        <div class="cheatsheet-card reveal-up" style="--delay: 0.2s">
+          <h3>🎯 Skill File Checklist</h3>
+          <div class="cheatsheet-list">
+            <div class="cheatsheet-item">☐ Identifikasi 3 task berulang teratas</div>
+            <div class="cheatsheet-item">☐ Tulis step-by-step instructions</div>
+            <div class="cheatsheet-item">☐ Sertakan code template/boilerplate</div>
+            <div class="cheatsheet-item">☐ Point ke canonical file examples</div>
+            <div class="cheatsheet-item">☐ Definisikan rules khusus skill</div>
+            <div class="cheatsheet-item">☐ Test skill dengan dry-run</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer" id="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="nav-logo-icon">⚡</span>
+          <h3>AI-First Development</h3>
+          <p>Mini Course for Frontend Engineers</p>
+        </div>
+        <div class="footer-links">
+          <h4>Resources</h4>
+          <a href="https://agents.md" target="_blank" rel="noopener noreferrer" id="link-agents-spec">AGENTS.md Spec</a>
+          <a href="https://cursor.com/docs" target="_blank" rel="noopener noreferrer" id="link-cursor-docs">Cursor Docs</a>
+          <a href="https://docs.anthropic.com" target="_blank" rel="noopener noreferrer" id="link-claude-docs">Claude Code Docs</a>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Nav</h4>
+          <a href="#apa-itu" id="link-footer-apa">Apa itu AI-First?</a>
+          <a href="#konfigurasi" id="link-footer-config">Konfigurasi</a>
+          <a href="#implementasi" id="link-footer-impl">Quick Start</a>
+          <a href="#tips" id="link-footer-tips">Tips</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Made with ⚡ by Shendy &amp; AI — 2026</p>
+        <p class="footer-tagline">Share this with your FE team! 🚀</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROGRESS BAR ==================== -->
+  <div class="progress-bar" id="progress-bar"></div>
+
+  <!-- ==================== BACK TO TOP ==================== -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

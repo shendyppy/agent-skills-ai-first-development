@@ -1,0 +1,27 @@
+---
+description: "Vanilla Web Development Standards for the Course"
+globs: ["*.html", "*.css", "*.js"]
+alwaysApply: true
+---
+
+# Vanilla Web Standards
+
+## General
+- This project intentionally uses NO frontend frameworks (no React, Vue, Svelte).
+- Do not suggest or install `npm` packages for UI tasks that can be achieved natively.
+
+## CSS Rules
+- Stick to CSS variables defined in `:root` inside `styles.css`.
+- Use Flexbox (`display: flex`) and CSS Grid (`display: grid`) for layouts.
+- Adopt a mobile-first approach where possible, using `@media (max-width: ...)` to handle desktop adaptations if it's easier due to current structure. Note: existings styles use desktop-first max-width media queries. Maintain the existing pattern!
+- Maintain the glassmorphism and modern dark tech aesthetic (deep navy/dark purple).
+
+## JavaScript Rules
+- Keep all logic inside `script.js`.
+- Always wrap initializations inside `document.addEventListener('DOMContentLoaded', ...)` or specific `init()` functions.
+- If handling `scroll` or `resize` events, ALWAYS use debouncing, throttling, or `requestAnimationFrame` to ensure high performance.
+- Use ES6+ features consistently (Arrow functions, Destructuring, Template literals).
+
+## HTML Rules
+- Avoid deep `div` soup. Ensure each section uses `<section class="section">` and a proper `<div class="section-container">`.
+- Group content using BEM-like class structures like `class="content-card"`, `class="content-card-header"`.
